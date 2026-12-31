@@ -23,8 +23,6 @@ A desktop launcher for [FortWeb](https://fortwebgame.net/) (Season 1 Fortnite) o
   </a>
 </p>
 
-[All Releases](https://github.com/businesskinexdev/FortWebLauncher/releases/latest)
-
 ## What it is
 
 On Windows, the launcher is written in C++ with Direct2D so it opens almost instantly, then runs `fortwebgame.net` in a dedicated WebView2 window. On macOS and Linux, it runs the same launcher UI and game client with Chromium's WebGPU engine bundled in so the game actually runs properly across every OS.

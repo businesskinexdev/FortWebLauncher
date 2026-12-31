@@ -23,7 +23,7 @@ A desktop launcher for [FortWeb](https://fortwebgame.net/) (Season 1 Fortnite) o
   </a>
 </p>
 
-[All Releases](https://github.com/businesskinexdev/FortWebLauncher/releases/latest) | [Discord](https://discord.gg/7QQGQ27RwZ)
+[All Releases](https://github.com/businesskinexdev/FortWebLauncher/releases/latest)
 
 ## What it is
 

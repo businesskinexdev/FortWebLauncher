@@ -1,0 +1,67 @@
+{
+    "name":  "fortweb-launcher",
+    "productName":  "FortWeb Launcher",
+    "version":  "1.0.9",
+    "description":  "Desktop launcher and dedicated WebGPU client for FortWeb",
+    "main":  "main.js",
+    "author":  "KINEX",
+    "license":  "MIT",
+    "scripts":  {
+                    "prepare-assets":  "node scripts/prepare.js",
+                    "start":  "node scripts/prepare.js \u0026\u0026 electron .",
+                    "build:mac":  "node scripts/prepare.js \u0026\u0026 electron-builder --mac dmg --arm64 --x64",
+                    "build:linux":  "node scripts/prepare.js \u0026\u0026 electron-builder --linux AppImage --x64"
+                },
+    "devDependencies":  {
+                            "electron":  "45.8.3",
+                            "electron-builder":  "26.18.1"
+                        },
+    "build":  {
+                  "appId":  "com.kinex.fortweblauncher",
+                  "productName":  "FortWeb Launcher",
+                  "directories":  {
+                                      "buildResources":  "build",
+                                      "output":  "dist"
+                                  },
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "game-preload.js",
+                                "renderer/**/*",
+                                "staged_assets/**/*"
+                            ],
+                  "mac":  {
+                              "category":  "public.app-category.games",
+                              "icon":  "build/icon.png",
+                              "identity":  null,
+                              "hardenedRuntime":  false,
+                              "artifactName":  "FortWeb-macOS-${arch}.dmg",
+                              "target":  [
+                                             {
+                                                 "target":  "dmg",
+                                                 "arch":  [
+                                                              "arm64",
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ]
+                          },
+                  "dmg":  {
+                              "title":  "FortWeb Launcher",
+                              "backgroundColor":  "#1e1e1e"
+                          },
+                  "linux":  {
+                                "category":  "Game",
+                                "icon":  "build/icon.png",
+                                "artifactName":  "FortWeb-Linux.AppImage",
+                                "target":  [
+                                               {
+                                                   "target":  "AppImage",
+                                                   "arch":  [
+                                                                "x64"
+                                                            ]
+                                               }
+                                           ]
+                            }
+              }
+}

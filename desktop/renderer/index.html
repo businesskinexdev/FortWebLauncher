@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortWeb Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="phase-radar">
+    <!-- 44px top bar, 22px flush right controls -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <div class="brand-icon">
+                <img id="brand-logo-img" alt="" hidden>
+                <svg id="brand-logo-fallback" viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="8" r="3.2" fill="#3a4c5e"/>
+                    <polygon points="16,8 27,27 5,27" fill="#4f6d8a"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="topbar-right-strip">
+            <div class="topbar-account-wrap" id="topbar-account-wrap">
+                <button class="account-btn" type="button" tabindex="-1">
+                    <svg class="user-svg" viewBox="0 0 18 18" width="13" height="13">
+                        <circle cx="7.5" cy="5.2" r="3.1" fill="#8b8b8b"/>
+                        <path d="M2.2 14.5c0-2.9 2.4-4.7 5.3-4.7 1.4 0 2.7.4 3.6 1.2a4.1 4.1 0 0 0-1.6 3.5H2.2z" fill="#8b8b8b"/>
+                        <circle cx="13.2" cy="13.2" r="3.3" fill="#52b848"/>
+                    </svg>
+                    <span class="account-name" id="account-name">Player</span>
+                    <svg class="chevron-svg" viewBox="0 0 10 10" width="9" height="9">
+                        <path d="M2 3.4L5 6.6L8 3.4" stroke="currentColor" stroke-width="1.3" fill="none"/>
+                    </svg>
+                </button>
+
+                <div class="utility-pill">
+                    <button class="pill-btn" id="btn-downloads" type="button" title="Updates">
+                        <img id="img-download" alt="" hidden>
+                        <svg id="svg-download" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                            <path d="M11 4h2v9.2l3.1-3.1 1.4 1.4-5.5 5.5-5.5-5.5 1.4-1.4 3.1 3.1V4zm-6 14h14v2H5v-2z"/>
+                        </svg>
+                        <span class="update-badge" id="update-badge" hidden>!</span>
+                    </button>
+
+                    <button class="pill-btn" id="btn-friends" type="button" title="Friends">
+                        <img id="img-friends" alt="" hidden>
+                        <svg id="svg-friends" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                            <path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm6.5 1a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5zM3 19.5C3 16.5 5.7 14 9 14s6 2.5 6 5.5V21H3v-1.5zm13.2-4.7c2.4.4 4.3 2.3 4.3 4.7V21h-4v-1.5c0-1.8-.6-3.4-1.7-4.6.5-.1 1-.1 1.4-.1z"/>
+                        </svg>
+                    </button>
+
+                    <button class="pill-btn" id="btn-settings" type="button" title="Settings">
+                        <img id="img-settings" alt="" hidden>
+                        <svg id="svg-settings" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                            <path d="M19.4 13a7.7 7.7 0 0 0 .1-1 7.7 7.7 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.6L4.6 11a7.7 7.7 0 0 0-.1 1 7.7 7.7 0 0 0 .1 1l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.4a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="win-controls">
+                <button class="win-btn" id="btn-min" type="button" aria-label="Minimize">
+                    <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1" y="5.2" width="10" height="1.6" fill="currentColor"/></svg>
+                </button>
+                <button class="win-btn" id="btn-max" type="button" aria-label="Maximize">
+                    <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                </button>
+                <button class="win-btn win-close" id="btn-close" type="button" aria-label="Close">
+                    <svg viewBox="0 0 12 12" width="10" height="10"><path d="M1.8 1.8l8.4 8.4M10.2 1.8l-8.4 8.4" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Radar boot screen -->
+    <section class="loading-screen" id="loading-screen">
+        <div class="loader-center">
+            <div class="radar-tower">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <circle class="radar-pulse" id="radar-pulse" cx="90" cy="48" r="46"/>
+                    <polygon class="radar-pylon" points="90,48 134,122 46,122"/>
+                </svg>
+            </div>
+            <div class="loader-text" id="loader-text">SEARCHING</div>
+        </div>
+        <div class="loader-bottom-bar"></div>
+    </section>
+
+    <!-- Main launcher screen -->
+    <main class="main-screen" id="main-screen">
+        <div class="hero-bg" id="hero-bg"></div>
+
+        <aside class="left-panel" id="left-panel">
+            <div class="left-inner">
+                <h1 class="game-title">FORTWEB</h1>
+
+                <p class="desc-text" id="desc-1"></p>
+                <p class="desc-text" id="desc-2"></p>
+                <p class="desc-disclaimer" id="desc-disclaimer"></p>
+
+                <div class="server-row" id="server-row" title="Click to refresh">
+                    <span class="server-label" id="server-label">SERVERS:</span>
+                    <span class="server-value checking" id="server-value">CHECKING...</span>
+                </div>
+
+                <div class="launch-group">
+                    <button class="launch-btn" id="btn-launch" type="button">
+                        <span class="launch-main" id="launch-main">Launch</span>
+                        <span class="launch-ver">1.8.2</span>
+                    </button>
+                    <button class="launch-gear" id="btn-launch-settings" type="button" title="Settings" aria-label="Settings">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                            <path d="M19.4 13a7.7 7.7 0 0 0 .1-1 7.7 7.7 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.6L4.6 11a7.7 7.7 0 0 0-.1 1 7.7 7.7 0 0 0 .1 1l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.4a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="discord-btn" id="btn-discord" type="button">
+                    <span class="discord-bg-layer" id="discord-bg-layer"></span>
+                    <span class="discord-content">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        <span class="discord-label" id="discord-label">JOIN DISCORD</span>
+                    </span>
+                </button>
+
+                <div class="profile-card" id="profile-card">
+                    <div class="profile-card-head">
+                        <span class="profile-card-title" id="profile-card-title">CAREER</span>
+                        <span class="profile-playtime" id="profile-playtime"></span>
+                        <button class="sync-mini-btn" id="btn-sync-mini" type="button" title="Sync from game data">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                                <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-cell" id="cell-wins">
+                            <span class="stat-val" id="stat-wins">—</span>
+                            <span class="stat-lbl" id="lbl-wins">WINS</span>
+                        </div>
+                        <div class="stat-cell" id="cell-kills">
+                            <span class="stat-val" id="stat-kills">—</span>
+                            <span class="stat-lbl" id="lbl-kills">KILLS</span>
+                        </div>
+                        <div class="stat-cell" id="cell-matches">
+                            <span class="stat-val" id="stat-matches">—</span>
+                            <span class="stat-lbl" id="lbl-matches">MATCHES</span>
+                        </div>
+                        <div class="stat-cell" id="cell-xp">
+                            <span class="stat-val" id="stat-xp">—</span>
+                            <span class="stat-lbl" id="lbl-xp">XP</span>
+                        </div>
+                    </div>
+                    <div class="profile-empty" id="profile-empty"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Slide-over right drawer (Settings / Updates / Friends) -->
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <aside class="side-drawer" id="side-drawer">
+            <!-- SETTINGS / UPDATES HEADER -->
+            <div class="drawer-header" id="drawer-header">
+                <button class="drawer-back" id="btn-drawer-back" type="button">
+                    <svg viewBox="0 0 14 14" width="14" height="14">
+                        <path d="M9.5 2L4.5 7l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                    </svg>
+                </button>
+                <span class="drawer-title" id="drawer-title">SETTINGS</span>
+            </div>
+
+            <!-- SETTINGS PANEL -->
+            <div class="drawer-body" id="panel-settings">
+                <div class="setting-group">
+                    <label class="setting-label" for="select-language" id="label-language">LANGUAGE</label>
+                    <select class="epic-select" id="select-language">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="pt">Português</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="pl">Polski</option>
+                        <option value="ru">Русский</option>
+                        <option value="ar">العربية</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                    </select>
+                    <div class="experimental-tag" id="label-experimental">EXPERIMENTAL</div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label" for="select-region" id="label-region">MATCHMAKING REGION</label>
+                    <select class="epic-select" id="select-region">
+                        <option value="eu">Europe</option>
+                        <option value="na">North America</option>
+                    </select>
+                    <div class="prefs-status" id="prefs-status"></div>
+                </div>
+
+                <div class="setting-group slider-group">
+                    <div class="slider-head">
+                        <label class="setting-label inline" for="slider-music" id="label-music">LAUNCHER MUSIC</label>
+                        <span class="slider-pct" id="music-pct">18%</span>
+                    </div>
+                    <input class="epic-range" type="range" id="slider-music" min="0" max="100" step="1" value="18">
+                </div>
+
+                <label class="epic-checkbox">
+                    <input type="checkbox" id="chk-hide">
+                    <span class="checkbox-box"></span>
+                    <span class="checkbox-text" id="label-hide">Hide After Launch</span>
+                </label>
+
+                <hr class="settings-divider">
+
+                <div class="link-stack">
+                    <button class="dir-link" id="btn-open-dir" type="button">Open Launcher Directory</button>
+                    <button class="dir-link" id="btn-open-appdata" type="button">Open AppData Folder</button>
+                    <button class="dir-link" id="btn-sync-data" type="button">Sync Game Data</button>
+                    <button class="dir-link" id="btn-check-update" type="button">Check for Updates</button>
+                </div>
+            </div>
+
+            <!-- UPDATES PANEL -->
+            <div class="drawer-body" id="panel-updates" hidden>
+                <div class="upd-row">
+                    <div>
+                        <div class="setting-label" id="lbl-cur-ver">CURRENT VERSION</div>
+                        <div class="upd-ver" id="upd-cur-val">v1.0.9</div>
+                    </div>
+                    <span class="upd-pill" id="upd-pill" hidden>UP TO DATE</span>
+                </div>
+
+                <hr class="settings-divider sm">
+
+                <div id="upd-available-box" hidden>
+                    <div class="setting-label" id="lbl-new-ver">NEW VERSION</div>
+                    <div class="upd-new-ver" id="upd-new-val">v1.0.9</div>
+
+                    <div class="setting-label" id="lbl-whats-new" style="margin-top:14px;">WHAT'S NEW</div>
+                    <div class="notes-box" id="upd-notes"></div>
+
+                    <button class="upd-download-btn" id="btn-upd-download" type="button">Download Update</button>
+                    <div class="upd-progress-track" id="upd-progress-track" hidden>
+                        <div class="upd-progress-fill" id="upd-progress-fill"></div>
+                    </div>
+                    <button class="dir-link subtle" id="btn-upd-recheck-avail" type="button">Check for Updates</button>
+                </div>
+
+                <div id="upd-idle-box">
+                    <div class="upd-status-box" id="upd-status-box">Launcher is up to date.</div>
+                    <button class="upd-check-btn" id="btn-upd-check" type="button">Check for Updates</button>
+                </div>
+            </div>
+
+            <!-- FRIENDS PANEL (1:1 black 3-tab empty panel) -->
+            <div class="friends-panel" id="panel-friends" hidden>
+                <div class="friends-tabs">
+                    <button class="ftab active" id="ftab-0" type="button" data-ftab="0">
+                        <svg viewBox="0 0 32 32" width="28" height="28">
+                            <circle cx="16" cy="16" r="11" fill="#444444" stroke="#9e9e9e" stroke-width="1.8"/>
+                            <circle cx="8.5" cy="22.5" r="4.8" fill="#4fc128" stroke="#000000" stroke-width="1.6"/>
+                        </svg>
+                    </button>
+                    <button class="ftab" id="ftab-1" type="button" data-ftab="1">
+                        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+                            <circle cx="13" cy="11" r="4.5"/>
+                            <path d="M5 24c0-4.4 3.6-7 8-7s8 2.6 8 7v1H5v-1z"/>
+                            <path d="M23 17h2v4h4v2h-4v4h-2v-4h-4v-2h4v-4z"/>
+                        </svg>
+                    </button>
+                    <button class="ftab" id="ftab-2" type="button" data-ftab="2">
+                        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <line x1="6" y1="10" x2="26" y2="10"/>
+                            <rect x="14" y="8" width="4.5" height="4" fill="#000"/>
+                            <line x1="6" y1="16" x2="17" y2="16"/>
+                            <rect x="9" y="14" width="4.5" height="4" fill="#000"/>
+                            <line x1="6" y1="22" x2="16" y2="22"/>
+                            <rect x="11" y="20" width="4.5" height="4" fill="#000"/>
+                            <circle cx="22.5" cy="20.5" r="3.4"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="friends-body"></div>
+            </div>
+
+            <div class="drawer-footer" id="drawer-footer">
+                <div id="footer-version">FortWeb Launcher 1.0.9</div>
+                <div class="footer-sub">fortwebgame.net</div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

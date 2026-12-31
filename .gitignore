@@ -1,0 +1,17 @@
+# Local build outputs
+build/
+dist/
+installer/wizard-side.bmp
+installer/wizard-small.bmp
+
+# Electron desktop build outputs & dependencies
+desktop/node_modules/
+desktop/dist/
+desktop/staged_assets/
+desktop/build/icon_generated.png
+
+# Local test files
+missing_strings.json
+*.log
+.DS_Store
+Thumbs.db

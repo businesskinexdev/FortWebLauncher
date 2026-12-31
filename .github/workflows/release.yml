@@ -1,0 +1,162 @@
+name: Release FortWeb Launcher
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.9)"
+        required: true
+        default: "v1.0.9"
+      notes:
+        description: "Release notes"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows (Native C++ Direct2D + WebView2)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure & Build Native Launcher
+        shell: pwsh
+        run: |
+          cmake -S . -B build -A x64
+          cmake --build build --config Release --target pack_assets
+          cmake --build build --config Release --target FortWebLauncher
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Force build\Release\FortWebLauncher.exe dist\FortWebLauncher.exe
+
+      - name: Convert Inno Setup Banner Art to 24-bit BMP
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($base in @("installer\wizard-side", "installer\wizard-small")) {
+            $src = @("$base.png", "$base.jpg", "$base.jpeg") | Where-Object { Test-Path $_ } | Select-Object -First 1
+            if ($src) {
+              $s = [Drawing.Image]::FromFile((Resolve-Path $src))
+              $b = New-Object Drawing.Bitmap($s.Width, $s.Height, [Drawing.Imaging.PixelFormat]::Format24bppRgb)
+              $g = [Drawing.Graphics]::FromImage($b)
+              $g.Clear([Drawing.Color]::FromArgb(30, 30, 30))
+              $g.DrawImage($s, 0, 0, $s.Width, $s.Height)
+              $g.Dispose(); $s.Dispose()
+              $b.Save((Join-Path (Resolve-Path "installer") ((Split-Path $base -Leaf) + ".bmp")), [Drawing.Imaging.ImageFormat]::Bmp)
+              $b.Dispose()
+            }
+          }
+
+      - name: Install Inno Setup & Compile FortWeb-Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "$env:ProgramFiles\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = @(
+              "$env:ProgramFiles\Inno Setup 7\ISCC.exe",
+              "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+              "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+              "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+            ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          $ver = "1.0.9"
+          if ((Get-Content src\version.h -Raw) -match '#define APP_VERSION "([^"]+)"') {
+            $ver = $Matches[1]
+          }
+          & $iscc "/DAppVersion=$ver" "installer\setup.iss"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/FortWeb-Setup.exe
+
+  build-macos:
+    name: macOS (Apple Silicon & Intel DMG)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install & Build macOS DMGs
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install
+          npm run build:mac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-installers
+          path: desktop/dist/FortWeb-macOS-*.dmg
+
+  build-linux:
+    name: Linux (x64 AppImage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install & Build Linux AppImage
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:linux
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-installer
+          path: desktop/dist/FortWeb-Linux.AppImage
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          NOTES="${{ inputs.notes }}"
+          if [ -z "$NOTES" ] && [ -f RELEASE_NOTES.txt ]; then
+            NOTES="$(cat RELEASE_NOTES.txt)"
+          fi
+          if [ -z "$NOTES" ]; then
+            NOTES="FortWeb Launcher ${TAG}"
+          fi
+
+          ls -lh release-files/
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-files/* --clobber
+            gh release edit "$TAG" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" release-files/* \
+              --title "FortWeb Launcher ${TAG}" \
+              --notes "$NOTES" \
+              --latest
+          fi

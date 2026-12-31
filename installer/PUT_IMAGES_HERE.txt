@@ -1,0 +1,7 @@
+Replace these two PNG files with your own artwork before running build_installer.bat or publish_update.bat:
+
+- wizard-side.png   -> Left banner on Welcome & Finish pages (recommended: 328x628 or 164x314 PNG)
+- wizard-small.png  -> Top-right icon on inner setup pages (recommended: 110x110 or 55x55 PNG)
+
+Note: Inno Setup supports .png (including transparency) and .bmp.
+If you drop a .jpg named wizard-side.jpg or wizard-small.jpg here, build_installer.bat will automatically convert it to .png for you.

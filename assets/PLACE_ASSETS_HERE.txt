@@ -1,0 +1,14 @@
+Drop your custom images and music here BEFORE running build.bat.
+Everything gets packed and XOR-obfuscated inside FortWebLauncher.exe:
+
+- background.jpg (or .png)          -> Main launcher background (fades in smoothly)
+- logo.png (or .jpg)                -> Top-left logo (wide wordmarks supported)
+- discord-bg.png (or .jpg)          -> Discord button background image
+- music.mp3 (or .wav / .m4a)        -> Subtle looping launcher music (fades out on game launch / alt-tab / close)
+- icon-download.png                 -> Optional top bar download icon
+- icon-friends.png                  -> Optional top bar friends icon
+- icon-settings.png                 -> Optional top bar settings gear icon
+- app.ico                           -> Native Windows .exe & taskbar icon
+- game_translations.json            -> In-game 10-language translation dictionary
+
+Tip: You can also drop a loose music.mp3 next to FortWebLauncher.exe to test a track without rebuilding.

@@ -2,7 +2,17 @@
 
 A desktop launcher for [FortWeb](https://fortwebgame.net/) (Season 1 Fortnite) on Windows.
 
-[Download FortWeb-Setup.exe](https://github.com/businesskinexdev/FortWebLauncher/releases/latest/download/FortWeb-Setup.exe) | [All Releases](https://github.com/businesskinexdev/FortWebLauncher/releases/latest) | [Discord](https://discord.gg/7QQGQ27RwZ)
+<p align="center">
+  <a href="https://github.com/businesskinexdev/FortWebLauncher/releases/latest/download/FortWeb-Setup.exe">
+    <img src="https://img.shields.io/badge/Download-FortWeb--Setup.exe-8CC280?style=for-the-badge&logo=windows&logoColor=white" alt="Download FortWeb-Setup.exe">
+  </a>
+  <a href="https://github.com/businesskinexdev/FortWebLauncher/releases/latest">
+    <img src="https://img.shields.io/github/v/release/businesskinexdev/FortWebLauncher?style=for-the-badge&label=Latest%20Version&color=4FA3F7" alt="Latest Release">
+  </a>
+  <a href="https://discord.gg/7QQGQ27RwZ">
+    <img src="https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord">
+  </a>
+</p>
 
 ## What it is
 
